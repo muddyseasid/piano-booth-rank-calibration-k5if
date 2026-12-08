@@ -1,0 +1,42 @@
+{
+  "maintenance_windows": [
+    {
+      "window_id": "TW-EDGE-01",
+      "booth_id": "BOOTH-A01",
+      "start_min": 540,
+      "end_min": 600,
+      "technician": "tuner_chen",
+      "task": "voicing_needling"
+    },
+    {
+      "window_id": "TW-EDGE-02",
+      "booth_id": "BOOTH-A01",
+      "start_min": 660,
+      "end_min": 720,
+      "technician": "tuner_chen",
+      "task": "pitch_raise"
+    },
+    {
+      "window_id": "TW-EDGE-03",
+      "booth_id": "BOOTH-B02",
+      "start_min": 585,
+      "end_min": 630,
+      "technician": "tuner_lin",
+      "task": "damper_regulation"
+    }
+  ],
+  "probe_requests": [
+    {
+      "request_id": "REQ-BOUNDARY-ALLOW",
+      "slot_start_min": 600,
+      "slot_end_min": 660,
+      "note": "Exact [600, 660) sits cleanly between [540, 600) and [660, 720) for BOOTH-A01, while overlapping BOOTH-B02 [585, 630)"
+    },
+    {
+      "request_id": "REQ-OVERLAP-1MIN",
+      "slot_start_min": 599,
+      "slot_end_min": 650,
+      "note": "Overlaps BOOTH-A01 [540, 600) by 1 minute and BOOTH-B02 [585, 630)"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "k": 3,
+  "cases": [
+    {
+      "query_id": "CASE-ROMANTIC-01",
+      "relevant_booths": ["BOOTH-A01", "BOOTH-D01", "BOOTH-B01"],
+      "predicted_booths": [
+        {"booth_id": "BOOTH-A01", "maker": "steinway", "tone_family": "warm_orchestral"},
+        {"booth_id": "BOOTH-D01", "maker": "fazioli", "tone_family": "crystalline_dynamic"},
+        {"booth_id": "BOOTH-B01", "maker": "bosendorfer", "tone_family": "viennese_dark"}
+      ]
+    },
+    {
+      "query_id": "CASE-BAROQUE-02",
+      "relevant_booths": ["BOOTH-B01", "BOOTH-C01"],
+      "predicted_booths": [
+        {"booth_id": "BOOTH-C02", "maker": "yamaha", "tone_family": "bright_articulate"},
+        {"booth_id": "BOOTH-B01", "maker": "bosendorfer", "tone_family": "viennese_dark"},
+        {"booth_id": "BOOTH-C01", "maker": "yamaha", "tone_family": "bright_articulate"}
+      ]
+    },
+    {
+      "query_id": "CASE-EMPTY-RELEVANT",
+      "relevant_booths": [],
+      "predicted_booths": [
+        {"booth_id": "BOOTH-A02", "maker": "steinway", "tone_family": "warm_orchestral"}
+      ]
+    },
+    {
+      "query_id": "CASE-ALL-NEGATIVE",
+      "relevant_booths": ["BOOTH-D01"],
+      "predicted_booths": [
+        {"booth_id": "BOOTH-A02", "maker": "steinway", "tone_family": "warm_orchestral"},
+        {"booth_id": "BOOTH-C02", "maker": "yamaha", "tone_family": "bright_articulate"}
+      ]
+    },
+    {
+      "query_id": "CASE-EMPTY-PREDICTIONS",
+      "relevant_booths": ["BOOTH-A01", "BOOTH-B01"],
+      "predicted_booths": []
+    }
+  ]
+}

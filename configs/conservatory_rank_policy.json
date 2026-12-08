@@ -1,0 +1,42 @@
+{
+  "policy_version": 1,
+  "policy_name": "conservatory-autumn-2026",
+  "temperature": 1.15,
+  "ood_free_energy_threshold": -1.2,
+  "min_domain_coverage": 0.35,
+  "tone_window_size": 3,
+  "max_same_maker_per_window": 1,
+  "tuner_decay_half_life_hours": 72.0,
+  "maker_target_ratios": {
+    "steinway": 0.35,
+    "bosendorfer": 0.25,
+    "yamaha": 0.25,
+    "fazioli": 0.15
+  },
+  "maintenance_windows": [
+    {
+      "window_id": "TW-101-AM",
+      "booth_id": "BOOTH-A01",
+      "start_min": 540,
+      "end_min": 600,
+      "technician": "tuner_chen",
+      "task": "hammer_voicing"
+    },
+    {
+      "window_id": "TW-204-NOON",
+      "booth_id": "BOOTH-B02",
+      "start_min": 720,
+      "end_min": 780,
+      "technician": "tuner_lin",
+      "task": "unison_tuning"
+    },
+    {
+      "window_id": "TW-309-PM",
+      "booth_id": "BOOTH-D01",
+      "start_min": 900,
+      "end_min": 960,
+      "technician": "tuner_zhao",
+      "task": "regulation_check"
+    }
+  ]
+}

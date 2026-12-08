@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piano-booth-rank"
+version = "0.1.0"
+description = "Conservatory grand piano practice booth ranking, tone-family diversification, and tuner maintenance window reranking service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

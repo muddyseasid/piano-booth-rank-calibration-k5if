@@ -1,0 +1,17 @@
+services:
+  piano-booth-rank:
+    build: .
+    container_name: piano-booth-rank-7116
+    ports:
+      - "19616:8000"
+    environment:
+      PYTHONPATH: /app/src
+      PIANO_BOOTH_DB: /app/data/piano_booth.sqlite3
+      PIANO_POLICY_PATH: /app/configs/conservatory_rank_policy.json
+      PIANO_SEED_PATH: /app/configs/piano_booth_seed.json
+      PIANO_LEDGER_EXPORT: /app/data/ledger_export.json
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

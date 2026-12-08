@@ -1,0 +1,74 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "large-offset-constant-voicing",
+      "description": "High baseline pitch center 1e6 mHz with micro perturbations and constant isolation column",
+      "request": {
+        "request_id": "REQ-DIRTY-001",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": "high",
+        "preferred_maker": "施坦威",
+        "target_rt60_ms": 980,
+        "min_isolation_stc": 60,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "浪漫派 施坦威 音乐会大三角 延音踏板细腻 混响0.98秒"
+      },
+      "booths": [
+        {
+          "booth_id": "DIRTY-P01",
+          "maker": "steinway",
+          "tone_family": "warm_orchestral",
+          "supported_periods": ["romantic", "impressionist"],
+          "key_downweight_g": 52.0,
+          "pitch_center_mhz": 1000000.01,
+          "rt60_sec": 0.98,
+          "isolation_stc": 62.0,
+          "pedal_precision": 0.95,
+          "hours_since_tuning": 12.0
+        },
+        {
+          "booth_id": "DIRTY-P02",
+          "maker": "bosendorfer",
+          "tone_family": "viennese_dark",
+          "supported_periods": ["romantic", "classical"],
+          "key_downweight_g": 51.0,
+          "pitch_center_mhz": 1000000.02,
+          "rt60_sec": 0.91,
+          "isolation_stc": 62.0,
+          "pedal_precision": 0.92,
+          "hours_since_tuning": 24.0
+        },
+        {
+          "booth_id": "DIRTY-P03",
+          "maker": "yamaha",
+          "tone_family": "bright_articulate",
+          "supported_periods": ["classical", "contemporary"],
+          "key_downweight_g": 53.0,
+          "pitch_center_mhz": 1000000.03,
+          "rt60_sec": 0.85,
+          "isolation_stc": 62.0,
+          "pedal_precision": 0.88,
+          "hours_since_tuning": 48.0
+        }
+      ]
+    },
+    {
+      "scenario_id": "extreme-logits-and-ood-noise",
+      "description": "Out-of-distribution non-piano equipment inquiry and extreme logit calibration batch",
+      "ood_request": {
+        "request_id": "REQ-OOD-999",
+        "repertoire_period": "unknown_genre",
+        "pedal_sensitivity": 0.1,
+        "preferred_maker": "diesel_welder",
+        "target_rt60_sec": 0.4,
+        "min_isolation_stc": 42,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "工业柴油发电机维修间 焊机噪声测试 无需钢琴"
+      },
+      "extreme_logits": [500.0, 498.5, -500.0, 495.0, -480.0],
+      "temperature": 1.25
+    }
+  ]
+}
