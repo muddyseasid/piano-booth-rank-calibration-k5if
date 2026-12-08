@@ -1,0 +1,48 @@
+{
+  "maintenance_windows": [
+    {
+      "booth_id": "BOOTH-A01",
+      "end_min": 600,
+      "start_min": 540,
+      "task": "hammer_voicing",
+      "technician": "tuner_chen",
+      "window_id": "TW-101-AM"
+    },
+    {
+      "booth_id": "BOOTH-B02",
+      "end_min": 780,
+      "start_min": 720,
+      "task": "unison_tuning",
+      "technician": "tuner_lin",
+      "window_id": "TW-204-NOON"
+    },
+    {
+      "booth_id": "BOOTH-D01",
+      "end_min": 960,
+      "start_min": 900,
+      "task": "regulation_check",
+      "technician": "tuner_zhao",
+      "window_id": "TW-309-PM"
+    }
+  ],
+  "maker_target_ratios": {
+    "bosendorfer": 0.25,
+    "fazioli": 0.15,
+    "steinway": 0.35,
+    "yamaha": 0.25
+  },
+  "max_same_maker_per_window": 1,
+  "min_domain_coverage": 0.35,
+  "ood_free_energy_threshold": -1.2,
+  "policy_name": "conservatory-autumn-2026-era-shared-temp-v2",
+  "temperature": 1.32,
+  "tone_window_size": 3,
+  "tuner_decay_half_life_hours": 72.0,
+  "temperature_by_period": {
+    "baroque": 1.04,
+    "classical": 1.04,
+    "contemporary": 1.04,
+    "impressionist": 1.74,
+    "romantic": 1.74
+  }
+}

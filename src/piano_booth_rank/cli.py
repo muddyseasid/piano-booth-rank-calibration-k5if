@@ -49,6 +49,29 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     eval_p.add_argument("--k", type=int, default=3)
 
+    cal_p = sub.add_parser(
+        "calibrate-release",
+        help="Fit era-grouped calibration temperatures on annotated requests and emit the version-switch sheet",
+    )
+    cal_p.add_argument(
+        "--dataset",
+        default=str(default_project_root() / "sample_data" / "calibration_annotated_requests.json"),
+        help="Annotated calibration/acceptance requests JSON",
+    )
+    cal_p.add_argument("--out-dir", default=str(default_project_root() / "reports"))
+    cal_p.add_argument(
+        "--db",
+        default=argparse.SUPPRESS,
+        help="SQLite release DB (defaults to data/calibration_release.sqlite3)",
+    )
+    cal_p.add_argument("--seed", type=int, default=20261208)
+    cal_p.add_argument("--n-boot", type=int, default=120, help="Bootstrap replicates per era")
+    cal_p.add_argument("--cv-folds", type=int, default=3)
+    cal_p.add_argument("--cv-repeats", type=int, default=4)
+    cal_p.add_argument("--author", default="calibration_release_bot")
+    cal_p.add_argument("--no-http-check", action="store_true", help="Skip live HTTP replay consistency check")
+    cal_p.add_argument("--no-publish", action="store_true", help="Evaluate and gate without publishing")
+
     return parser
 
 
@@ -187,6 +210,42 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "degraded":
         print(json.dumps(_run_degraded(args.db), ensure_ascii=False, indent=2))
         return 0
+
+    if args.command == "calibrate-release":
+        from piano_booth_rank.calibration_release import run_release
+
+        outcome = run_release(
+            dataset_path=args.dataset,
+            out_dir=args.out_dir,
+            db_path=getattr(args, "db", None),
+            publish=not args.no_publish,
+            http_check=not args.no_http_check,
+            n_boot=args.n_boot,
+            cv_folds=args.cv_folds,
+            cv_repeats=args.cv_repeats,
+            seed=args.seed,
+            author=args.author,
+        )
+        gate = outcome.report.get("gate", {})
+        metrics = outcome.report.get("metrics", {})
+        http_new = outcome.report.get("http_consistency", {}).get("new")
+        summary = {
+            "status": "ok",
+            "decision": outcome.decision,
+            "json_report": str(outcome.json_path),
+            "markdown_sheet": str(outcome.markdown_path),
+            "policy": str(outcome.policy_path) if outcome.policy_path else None,
+            "db": str(outcome.db_path) if outcome.db_path else None,
+            "switch_error": outcome.error,
+            "gate_passed": gate.get("passed"),
+            "frr_old": gate.get("frr_old"),
+            "frr_new": gate.get("frr_new"),
+            "old_mean_label_nll": metrics.get("old", {}).get("mean_label_nll"),
+            "new_mean_label_nll": metrics.get("new", {}).get("mean_label_nll"),
+            "http_new_all_match": None if http_new is None else http_new.get("all_match"),
+        }
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0 if outcome.decision in ("RELEASED", "DRY_RUN_PASSED") else 2
 
     orch = BoothOrchestrator(db_path=args.db)
 

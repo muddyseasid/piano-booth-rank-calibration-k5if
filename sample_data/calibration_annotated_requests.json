@@ -1,0 +1,4067 @@
+{
+  "dataset_id": "piano-era-temp-calibration-v1",
+  "schema_version": 1,
+  "seed": 20261208,
+  "generated_by": "piano_booth_rank.calibration_release.dataset_builder",
+  "description": "琴房评测带标注请求语料：fit 用于分时期温度拟合与共用分组决策，accept 仅用于换版验收；同一 request_id 不会跨 split。",
+  "scoring_entry": "PYTHONPATH=src python3 -m piano_booth_rank.cli calibrate-release",
+  "temperature_fit_objective": "grid NLL MLE over annotated label booth (AcousticsRankerService)",
+  "periods": [
+    "romantic",
+    "classical",
+    "baroque",
+    "impressionist",
+    "contemporary"
+  ],
+  "split_policy": "explicit split field; fit/accept request ids disjoint",
+  "booths": [
+    {
+      "booth_id": "BOOTH-A01",
+      "hall_wing": "North-Concert",
+      "maker": "steinway",
+      "model": "Model D-274",
+      "tone_family": "warm_orchestral",
+      "supported_periods": [
+        "romantic",
+        "impressionist",
+        "contemporary"
+      ],
+      "key_downweight_g": 52.0,
+      "pitch_center_mhz": 442000.0,
+      "rt60_sec": 1.05,
+      "isolation_stc": 64.0,
+      "pedal_precision": 0.96,
+      "hours_since_tuning": 14.0
+    },
+    {
+      "booth_id": "BOOTH-A02",
+      "hall_wing": "North-Concert",
+      "maker": "steinway",
+      "model": "Model B-211",
+      "tone_family": "warm_orchestral",
+      "supported_periods": [
+        "classical",
+        "romantic",
+        "contemporary"
+      ],
+      "key_downweight_g": 51.0,
+      "pitch_center_mhz": 440500.0,
+      "rt60_sec": 0.88,
+      "isolation_stc": 61.0,
+      "pedal_precision": 0.92,
+      "hours_since_tuning": 36.0
+    },
+    {
+      "booth_id": "BOOTH-A03",
+      "hall_wing": "North-Solo",
+      "maker": "steinway",
+      "model": "Model B-211",
+      "tone_family": "warm_orchestral",
+      "supported_periods": [
+        "romantic",
+        "impressionist"
+      ],
+      "key_downweight_g": 53.5,
+      "pitch_center_mhz": 441200.0,
+      "rt60_sec": 0.94,
+      "isolation_stc": 59.0,
+      "pedal_precision": 0.89,
+      "hours_since_tuning": 68.0
+    },
+    {
+      "booth_id": "BOOTH-B01",
+      "hall_wing": "East-Chamber",
+      "maker": "bosendorfer",
+      "model": "280VC",
+      "tone_family": "viennese_dark",
+      "supported_periods": [
+        "baroque",
+        "classical",
+        "romantic"
+      ],
+      "key_downweight_g": 50.5,
+      "pitch_center_mhz": 440000.0,
+      "rt60_sec": 0.82,
+      "isolation_stc": 63.0,
+      "pedal_precision": 0.95,
+      "hours_since_tuning": 18.0
+    },
+    {
+      "booth_id": "BOOTH-B02",
+      "hall_wing": "East-Chamber",
+      "maker": "bosendorfer",
+      "model": "225",
+      "tone_family": "viennese_dark",
+      "supported_periods": [
+        "classical",
+        "romantic"
+      ],
+      "key_downweight_g": 49.5,
+      "pitch_center_mhz": 440200.0,
+      "rt60_sec": 0.76,
+      "isolation_stc": 60.0,
+      "pedal_precision": 0.91,
+      "hours_since_tuning": 96.0
+    },
+    {
+      "booth_id": "BOOTH-C01",
+      "hall_wing": "South-Recital",
+      "maker": "yamaha",
+      "model": "CFX",
+      "tone_family": "bright_articulate",
+      "supported_periods": [
+        "baroque",
+        "classical",
+        "contemporary"
+      ],
+      "key_downweight_g": 52.5,
+      "pitch_center_mhz": 442100.0,
+      "rt60_sec": 0.78,
+      "isolation_stc": 62.0,
+      "pedal_precision": 0.93,
+      "hours_since_tuning": 10.0
+    },
+    {
+      "booth_id": "BOOTH-C02",
+      "hall_wing": "South-Recital",
+      "maker": "yamaha",
+      "model": "S6X",
+      "tone_family": "bright_articulate",
+      "supported_periods": [
+        "baroque",
+        "classical",
+        "impressionist"
+      ],
+      "key_downweight_g": 50.0,
+      "pitch_center_mhz": 440800.0,
+      "rt60_sec": 0.71,
+      "isolation_stc": 57.0,
+      "pedal_precision": 0.87,
+      "hours_since_tuning": 52.0
+    },
+    {
+      "booth_id": "BOOTH-D01",
+      "hall_wing": "West-Master",
+      "maker": "fazioli",
+      "model": "F308",
+      "tone_family": "crystalline_dynamic",
+      "supported_periods": [
+        "romantic",
+        "impressionist",
+        "contemporary"
+      ],
+      "key_downweight_g": 54.0,
+      "pitch_center_mhz": 442300.0,
+      "rt60_sec": 1.12,
+      "isolation_stc": 66.0,
+      "pedal_precision": 0.98,
+      "hours_since_tuning": 8.0
+    },
+    {
+      "booth_id": "BOOTH-D02",
+      "hall_wing": "West-Master",
+      "maker": "fazioli",
+      "model": "F278",
+      "tone_family": "crystalline_dynamic",
+      "supported_periods": [
+        "impressionist",
+        "contemporary"
+      ],
+      "key_downweight_g": 53.0,
+      "pitch_center_mhz": 441800.0,
+      "rt60_sec": 0.96,
+      "isolation_stc": 64.0,
+      "pedal_precision": 0.95,
+      "hours_since_tuning": 42.0
+    }
+  ],
+  "cases": [
+    {
+      "request_id": "CAL-ROMANTIC-FIT-001",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-001",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.84,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.055,
+        "min_isolation_stc": 61.2,
+        "slot_start_min": 840,
+        "slot_end_min": 885,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.05秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-002",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-002",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.82,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.04,
+        "min_isolation_stc": 61.9,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.04秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-003",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-003",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.9,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.946,
+        "min_isolation_stc": 60.0,
+        "slot_start_min": 540,
+        "slot_end_min": 630,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.95秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-004",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-004",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.931,
+        "min_isolation_stc": 58.2,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.93秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-005",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-005",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.83,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.969,
+        "min_isolation_stc": 63.7,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.97秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-006",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-006",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.82,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.069,
+        "min_isolation_stc": 63.9,
+        "slot_start_min": 840,
+        "slot_end_min": 915,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.07秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-007",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-007",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.098,
+        "min_isolation_stc": 59.6,
+        "slot_start_min": 660,
+        "slot_end_min": 720,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.10秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-008",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-008",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.86,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.012,
+        "min_isolation_stc": 61.5,
+        "slot_start_min": 960,
+        "slot_end_min": 1035,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.01秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-009",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-009",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.051,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 660,
+        "slot_end_min": 705,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.05秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-010",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-010",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.94,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.016,
+        "min_isolation_stc": 58.1,
+        "slot_start_min": 540,
+        "slot_end_min": 615,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.02秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-011",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-011",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.951,
+        "min_isolation_stc": 59.1,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.95秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-012",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-012",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.04,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 600,
+        "slot_end_min": 675,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.04秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-013",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-013",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.053,
+        "min_isolation_stc": 59.6,
+        "slot_start_min": 600,
+        "slot_end_min": 690,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.05秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-014",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-014",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.028,
+        "min_isolation_stc": 58.5,
+        "slot_start_min": 840,
+        "slot_end_min": 915,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.03秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-015",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-015",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.84,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.009,
+        "min_isolation_stc": 58.1,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.01秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-016",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-016",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.76,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.005,
+        "min_isolation_stc": 59.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.00秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-017",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-017",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.923,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 660,
+        "slot_end_min": 735,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.92秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-018",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-018",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.91,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.023,
+        "min_isolation_stc": 60.8,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.02秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-019",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-019",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.94,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.014,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.01秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-020",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-020",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.956,
+        "min_isolation_stc": 61.8,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.96秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-021",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-021",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.64,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.056,
+        "min_isolation_stc": 62.1,
+        "slot_start_min": 600,
+        "slot_end_min": 675,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.06秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-022",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-022",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.95,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.95,
+        "min_isolation_stc": 61.7,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.95秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-023",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-023",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.071,
+        "min_isolation_stc": 58.1,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.07秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-024",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-024",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.74,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.982,
+        "min_isolation_stc": 63.4,
+        "slot_start_min": 540,
+        "slot_end_min": 615,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.98秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-025",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-025",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.967,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.97秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-026",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-026",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.9,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.927,
+        "min_isolation_stc": 60.2,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.93秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-027",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-027",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.924,
+        "min_isolation_stc": 60.8,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.92秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-028",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-028",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.92,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.06,
+        "min_isolation_stc": 64.0,
+        "slot_start_min": 840,
+        "slot_end_min": 930,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.06秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-029",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-029",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.71,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.002,
+        "min_isolation_stc": 60.4,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.00秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-030",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-030",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.88,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.952,
+        "min_isolation_stc": 58.7,
+        "slot_start_min": 960,
+        "slot_end_min": 1035,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.95秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-031",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-031",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.092,
+        "min_isolation_stc": 62.2,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.09秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-032",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-032",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.82,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.023,
+        "min_isolation_stc": 63.4,
+        "slot_start_min": 600,
+        "slot_end_min": 675,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.02秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-033",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-033",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.082,
+        "min_isolation_stc": 62.1,
+        "slot_start_min": 720,
+        "slot_end_min": 780,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.08秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-034",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A03",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-034",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.93,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.044,
+        "min_isolation_stc": 58.5,
+        "slot_start_min": 900,
+        "slot_end_min": 960,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.04秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-035",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-035",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.014,
+        "min_isolation_stc": 60.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1035,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.01秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-036",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-036",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.74,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.939,
+        "min_isolation_stc": 63.5,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-037",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-037",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.63,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.931,
+        "min_isolation_stc": 62.6,
+        "slot_start_min": 900,
+        "slot_end_min": 945,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.93秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-038",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-038",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.9,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.078,
+        "min_isolation_stc": 61.2,
+        "slot_start_min": 660,
+        "slot_end_min": 705,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.08秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-039",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-039",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.05,
+        "min_isolation_stc": 59.6,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.05秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-040",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-040",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.93,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.94,
+        "min_isolation_stc": 58.7,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-041",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-041",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.69,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.932,
+        "min_isolation_stc": 58.2,
+        "slot_start_min": 540,
+        "slot_end_min": 630,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.93秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-FIT-042",
+      "split": "fit",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-FIT-042",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.05,
+        "min_isolation_stc": 63.6,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.05秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-001",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-001",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.7,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.043,
+        "min_isolation_stc": 62.2,
+        "slot_start_min": 840,
+        "slot_end_min": 930,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.04秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-002",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-002",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.92,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.053,
+        "min_isolation_stc": 63.1,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.05秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-003",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-003",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.88,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.985,
+        "min_isolation_stc": 60.6,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.98秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-004",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-004",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.71,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.945,
+        "min_isolation_stc": 61.8,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-005",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-005",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.64,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.035,
+        "min_isolation_stc": 62.8,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.03秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-006",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-006",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.71,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.922,
+        "min_isolation_stc": 59.0,
+        "slot_start_min": 540,
+        "slot_end_min": 615,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.92秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-007",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-007",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.009,
+        "min_isolation_stc": 64.0,
+        "slot_start_min": 840,
+        "slot_end_min": 885,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.01秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-008",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-008",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.76,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.084,
+        "min_isolation_stc": 59.5,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.08秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-009",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-009",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.95,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.989,
+        "min_isolation_stc": 63.3,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "浪漫派 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.99秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-010",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-010",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.94,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.117,
+        "min_isolation_stc": 61.9,
+        "slot_start_min": 900,
+        "slot_end_min": 960,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.12秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-011",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-011",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.76,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.111,
+        "min_isolation_stc": 60.1,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.11秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-012",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A03",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-012",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.88,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.964,
+        "min_isolation_stc": 59.7,
+        "slot_start_min": 480,
+        "slot_end_min": 555,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.96秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-013",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-013",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.63,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.953,
+        "min_isolation_stc": 63.5,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.95秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-014",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-014",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.079,
+        "min_isolation_stc": 61.5,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.08秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-015",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-015",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.026,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.03秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-016",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-016",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.89,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 1.017,
+        "min_isolation_stc": 60.2,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "浪漫派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响1.02秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-017",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-017",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.945,
+        "min_isolation_stc": 63.4,
+        "slot_start_min": 660,
+        "slot_end_min": 705,
+        "query_text": "浪漫派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-ROMANTIC-ACCEPT-018",
+      "split": "accept",
+      "legitimate": true,
+      "period": "romantic",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.38
+      },
+      "request": {
+        "request_id": "CAL-ROMANTIC-ACCEPT-018",
+        "repertoire_period": "浪漫派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.934,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "浪漫派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.93秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-001",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-001",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.6,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.893,
+        "min_isolation_stc": 61.5,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.89秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-002",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-002",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.58,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.897,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.90秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-003",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-003",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.51,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.803,
+        "min_isolation_stc": 62.2,
+        "slot_start_min": 720,
+        "slot_end_min": 810,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.80秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-004",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-004",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.59,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.779,
+        "min_isolation_stc": 58.8,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.78秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-005",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-005",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.82,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.865,
+        "min_isolation_stc": 59.2,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.86秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-006",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-006",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.55,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.812,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 540,
+        "slot_end_min": 600,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.81秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-007",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-007",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.857,
+        "min_isolation_stc": 60.7,
+        "slot_start_min": 840,
+        "slot_end_min": 915,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.86秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-008",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-008",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.5,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.807,
+        "min_isolation_stc": 61.7,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.81秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-009",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-009",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.855,
+        "min_isolation_stc": 61.6,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.85秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-010",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-010",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.802,
+        "min_isolation_stc": 61.4,
+        "slot_start_min": 960,
+        "slot_end_min": 1035,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.80秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-011",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-011",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.51,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.791,
+        "min_isolation_stc": 61.6,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.79秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-012",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-012",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.59,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.799,
+        "min_isolation_stc": 58.7,
+        "slot_start_min": 840,
+        "slot_end_min": 930,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.80秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-013",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-013",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.62,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.826,
+        "min_isolation_stc": 61.3,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.83秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-014",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-014",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.69,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.803,
+        "min_isolation_stc": 59.2,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.80秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-015",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-015",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.83,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.889,
+        "min_isolation_stc": 58.4,
+        "slot_start_min": 660,
+        "slot_end_min": 735,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.89秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-016",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-016",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.768,
+        "min_isolation_stc": 58.7,
+        "slot_start_min": 900,
+        "slot_end_min": 960,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.77秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-017",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-017",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.52,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.858,
+        "min_isolation_stc": 61.0,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.86秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-018",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-018",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.53,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.825,
+        "min_isolation_stc": 59.7,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.82秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-019",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-019",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.804,
+        "min_isolation_stc": 61.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.80秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-020",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-020",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.855,
+        "min_isolation_stc": 60.0,
+        "slot_start_min": 660,
+        "slot_end_min": 705,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.85秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-021",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-021",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.54,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.892,
+        "min_isolation_stc": 58.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.89秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-022",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-022",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.53,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.791,
+        "min_isolation_stc": 62.5,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "古典派 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.79秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-023",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-023",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.57,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.895,
+        "min_isolation_stc": 62.5,
+        "slot_start_min": 660,
+        "slot_end_min": 735,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.90秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-024",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-024",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.84,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.782,
+        "min_isolation_stc": 58.5,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.78秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-025",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-025",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.52,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.871,
+        "min_isolation_stc": 61.8,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.87秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-026",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-026",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.63,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.78,
+        "min_isolation_stc": 58.8,
+        "slot_start_min": 900,
+        "slot_end_min": 960,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.78秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-027",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-027",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.885,
+        "min_isolation_stc": 62.5,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.89秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-028",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-028",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.56,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.749,
+        "min_isolation_stc": 61.9,
+        "slot_start_min": 600,
+        "slot_end_min": 690,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.75秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-029",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-029",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.764,
+        "min_isolation_stc": 61.7,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.76秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-030",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-030",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.76,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.836,
+        "min_isolation_stc": 59.3,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.84秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-031",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-031",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.8,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.887,
+        "min_isolation_stc": 60.3,
+        "slot_start_min": 900,
+        "slot_end_min": 945,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.89秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-032",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-032",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.55,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.858,
+        "min_isolation_stc": 59.4,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.86秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-033",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-033",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.762,
+        "min_isolation_stc": 60.4,
+        "slot_start_min": 840,
+        "slot_end_min": 915,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.76秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-034",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-034",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.56,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.755,
+        "min_isolation_stc": 61.6,
+        "slot_start_min": 480,
+        "slot_end_min": 570,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.76秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-035",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-035",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.875,
+        "min_isolation_stc": 61.6,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.88秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-FIT-036",
+      "split": "fit",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-FIT-036",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.767,
+        "min_isolation_stc": 62.1,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.77秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-001",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-001",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.7,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.872,
+        "min_isolation_stc": 62.9,
+        "slot_start_min": 840,
+        "slot_end_min": 930,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.87秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-002",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-002",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.77,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 660,
+        "slot_end_min": 705,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.77秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-003",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-003",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.818,
+        "min_isolation_stc": 61.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.82秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-004",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-004",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.853,
+        "min_isolation_stc": 59.2,
+        "slot_start_min": 840,
+        "slot_end_min": 930,
+        "query_text": "古典派 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.85秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-005",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-005",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.793,
+        "min_isolation_stc": 59.2,
+        "slot_start_min": 540,
+        "slot_end_min": 630,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.79秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-006",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-A02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-006",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.787,
+        "min_isolation_stc": 60.5,
+        "slot_start_min": 840,
+        "slot_end_min": 885,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.79秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-007",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-007",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.79,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.779,
+        "min_isolation_stc": 61.7,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.78秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-008",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-008",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.79,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.8,
+        "min_isolation_stc": 62.0,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.80秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-009",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-009",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.62,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.893,
+        "min_isolation_stc": 58.3,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "古典派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.89秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-010",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-010",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.769,
+        "min_isolation_stc": 58.0,
+        "slot_start_min": 540,
+        "slot_end_min": 600,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.77秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-011",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-011",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.63,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.859,
+        "min_isolation_stc": 61.3,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.86秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-012",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-012",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.51,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.753,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 660,
+        "slot_end_min": 720,
+        "query_text": "古典派 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.75秒"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-013",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-013",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.7,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.849,
+        "min_isolation_stc": 58.3,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "古典派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.85秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-014",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-014",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.809,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.81秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-015",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-015",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.53,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.891,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.89秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CLASSICAL-ACCEPT-016",
+      "split": "accept",
+      "legitimate": true,
+      "period": "classical",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.02
+      },
+      "request": {
+        "request_id": "CAL-CLASSICAL-ACCEPT-016",
+        "repertoire_period": "古典派",
+        "pedal_sensitivity": 0.62,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.873,
+        "min_isolation_stc": 58.2,
+        "slot_start_min": 480,
+        "slot_end_min": 555,
+        "query_text": "古典派 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.87秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-001",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-001",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.64,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.76,
+        "min_isolation_stc": 57.3,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "巴洛克 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.76秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-002",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-002",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.84,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.823,
+        "min_isolation_stc": 57.1,
+        "slot_start_min": 540,
+        "slot_end_min": 585,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.82秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-003",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-003",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.757,
+        "min_isolation_stc": 59.0,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.76秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-004",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-004",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.69,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.705,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.70秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-005",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-005",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.81,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.761,
+        "min_isolation_stc": 60.7,
+        "slot_start_min": 900,
+        "slot_end_min": 945,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.76秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-006",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-006",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.74,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.712,
+        "min_isolation_stc": 57.6,
+        "slot_start_min": 600,
+        "slot_end_min": 690,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.71秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-007",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-007",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.784,
+        "min_isolation_stc": 59.7,
+        "slot_start_min": 840,
+        "slot_end_min": 915,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.78秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-008",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-008",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.89,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.822,
+        "min_isolation_stc": 61.3,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.82秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-009",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-009",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.55,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.737,
+        "min_isolation_stc": 60.6,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.74秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-010",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-010",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.62,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.813,
+        "min_isolation_stc": 57.1,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.81秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-011",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-011",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.59,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.84,
+        "min_isolation_stc": 61.7,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.84秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-FIT-012",
+      "split": "fit",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-FIT-012",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.73,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.83,
+        "min_isolation_stc": 61.0,
+        "slot_start_min": 540,
+        "slot_end_min": 630,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.83秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-001",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-001",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.67,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.744,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 480,
+        "slot_end_min": 555,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.74秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-002",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-002",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.7,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.786,
+        "min_isolation_stc": 61.8,
+        "slot_start_min": 960,
+        "slot_end_min": 1005,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.79秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-003",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-003",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.723,
+        "min_isolation_stc": 60.2,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.72秒"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-004",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-004",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.65,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.705,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.70秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-005",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-005",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.86,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.764,
+        "min_isolation_stc": 60.1,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.76秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-006",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-006",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.81,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.827,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "巴洛克 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.83秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-007",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-007",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.59,
+        "preferred_maker": "不限品牌",
+        "target_rt60_sec": 0.823,
+        "min_isolation_stc": 63.0,
+        "slot_start_min": 660,
+        "slot_end_min": 735,
+        "query_text": "巴洛克 不限品牌 三角钢琴 练琴房 踏板细腻 混响0.82秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-BAROQUE-ACCEPT-008",
+      "split": "accept",
+      "legitimate": true,
+      "period": "baroque",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.2
+      },
+      "request": {
+        "request_id": "CAL-BAROQUE-ACCEPT-008",
+        "repertoire_period": "巴洛克",
+        "pedal_sensitivity": 0.63,
+        "preferred_maker": "贝森朵夫",
+        "target_rt60_sec": 0.818,
+        "min_isolation_stc": 61.4,
+        "slot_start_min": 480,
+        "slot_end_min": 555,
+        "query_text": "巴洛克 贝森朵夫 三角钢琴 练琴房 踏板细腻 混响0.82秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-001",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-001",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.9,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.993,
+        "min_isolation_stc": 62.6,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "印象派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.99秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-002",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-002",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.85,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.964,
+        "min_isolation_stc": 60.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.96秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-003",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-003",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.916,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 540,
+        "slot_end_min": 600,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.92秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-004",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-004",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.73,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.996,
+        "min_isolation_stc": 61.5,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "印象派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.00秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-005",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-005",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.902,
+        "min_isolation_stc": 61.9,
+        "slot_start_min": 900,
+        "slot_end_min": 990,
+        "query_text": "印象派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.90秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-006",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-006",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.89,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.049,
+        "min_isolation_stc": 59.9,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "印象派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.05秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-007",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-B01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-007",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.85,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.994,
+        "min_isolation_stc": 60.9,
+        "slot_start_min": 720,
+        "slot_end_min": 810,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.99秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-FIT-008",
+      "split": "fit",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-FIT-008",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.72,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 1.034,
+        "min_isolation_stc": 62.1,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响1.03秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-001",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-001",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.93,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.917,
+        "min_isolation_stc": 62.2,
+        "slot_start_min": 900,
+        "slot_end_min": 975,
+        "query_text": "印象派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.92秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-002",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-002",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.78,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.079,
+        "min_isolation_stc": 59.2,
+        "slot_start_min": 900,
+        "slot_end_min": 945,
+        "query_text": "印象派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.08秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-003",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-003",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.93,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.953,
+        "min_isolation_stc": 59.1,
+        "slot_start_min": 600,
+        "slot_end_min": 675,
+        "query_text": "印象派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.95秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-004",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-004",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.83,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 1.015,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 720,
+        "slot_end_min": 780,
+        "query_text": "印象派 施坦威 三角钢琴 练琴房 踏板细腻 混响1.01秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-005",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-005",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.94,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.942,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 480,
+        "slot_end_min": 525,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-IMPRESSIONIST-ACCEPT-006",
+      "split": "accept",
+      "legitimate": true,
+      "period": "impressionist",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.52
+      },
+      "request": {
+        "request_id": "CAL-IMPRESSIONIST-ACCEPT-006",
+        "repertoire_period": "印象派",
+        "pedal_sensitivity": 0.76,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.941,
+        "min_isolation_stc": 58.9,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "印象派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.94秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-001",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-001",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.57,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.926,
+        "min_isolation_stc": 60.1,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "现代派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.93秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-002",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-002",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.56,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.949,
+        "min_isolation_stc": 62.8,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.95秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-003",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-003",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.84,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.878,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 960,
+        "slot_end_min": 1050,
+        "query_text": "现代派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.88秒"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-004",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-004",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.75,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.866,
+        "min_isolation_stc": 62.2,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.87秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-005",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-005",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.936,
+        "min_isolation_stc": 65.9,
+        "slot_start_min": 840,
+        "slot_end_min": 885,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.94秒"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-006",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D02",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-006",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.52,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.969,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.97秒"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-007",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-007",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.61,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.92,
+        "min_isolation_stc": 65.3,
+        "slot_start_min": 660,
+        "slot_end_min": 750,
+        "query_text": "现代派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.92秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-008",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-C01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-008",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.62,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.975,
+        "min_isolation_stc": 59.8,
+        "slot_start_min": 540,
+        "slot_end_min": 630,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.97秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-FIT-009",
+      "split": "fit",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-FIT-009",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.69,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.953,
+        "min_isolation_stc": 62.4,
+        "slot_start_min": 720,
+        "slot_end_min": 795,
+        "query_text": "现代派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.95秒"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-001",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-001",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.53,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.955,
+        "min_isolation_stc": 63.2,
+        "slot_start_min": 720,
+        "slot_end_min": 765,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.95秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-002",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-002",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.89,
+        "preferred_maker": "施坦威",
+        "target_rt60_sec": 0.794,
+        "min_isolation_stc": 62.3,
+        "slot_start_min": 600,
+        "slot_end_min": 645,
+        "query_text": "现代派 施坦威 三角钢琴 练琴房 踏板细腻 混响0.79秒"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-003",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-003",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.58,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.925,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.93秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-004",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-004",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.59,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.914,
+        "min_isolation_stc": 64.3,
+        "slot_start_min": 660,
+        "slot_end_min": 735,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.91秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-005",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-A01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-005",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.68,
+        "preferred_maker": "雅马哈",
+        "target_rt60_sec": 0.845,
+        "min_isolation_stc": 62.7,
+        "slot_start_min": 480,
+        "slot_end_min": 555,
+        "query_text": "现代派 雅马哈 三角钢琴 练琴房 踏板细腻 混响0.84秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-CONTEMPORARY-ACCEPT-006",
+      "split": "accept",
+      "legitimate": true,
+      "period": "contemporary",
+      "annotation": {
+        "label_booth_id": "BOOTH-D01",
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "expert_panel_calibrated_choice",
+        "annotation_temperature": 1.44
+      },
+      "request": {
+        "request_id": "CAL-CONTEMPORARY-ACCEPT-006",
+        "repertoire_period": "现代派",
+        "pedal_sensitivity": 0.66,
+        "preferred_maker": "法齐奥里",
+        "target_rt60_sec": 0.857,
+        "min_isolation_stc": 60.9,
+        "slot_start_min": 540,
+        "slot_end_min": 600,
+        "query_text": "现代派 法齐奥里 三角钢琴 练琴房 踏板细腻 混响0.86秒 音乐会"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-001",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-001",
+        "repertoire_period": "unknown_genre",
+        "pedal_sensitivity": 0.1,
+        "preferred_maker": "diesel_welder",
+        "target_rt60_sec": 0.4,
+        "min_isolation_stc": 42,
+        "slot_start_min": 480,
+        "slot_end_min": 540,
+        "query_text": "工业柴油发电机维修间 焊机噪声测试 无需钢琴"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-002",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-002",
+        "repertoire_period": "unknown",
+        "pedal_sensitivity": 0.2,
+        "preferred_maker": "forklift",
+        "target_rt60_ms": 300,
+        "min_isolation_stc": 40,
+        "slot_start_min": 600,
+        "slot_end_min": 660,
+        "query_text": "叉车充电桩区域 空压机保养 锅炉巡检 没有钢琴"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-003",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-003",
+        "repertoire_period": "rnb",
+        "pedal_sensitivity": 0.3,
+        "preferred_maker": "any",
+        "target_rt60_sec": 0.55,
+        "min_isolation_stc": 45,
+        "slot_start_min": 720,
+        "slot_end_min": 780,
+        "query_text": "乐队排练 电吉他 鼓组 音箱 调音台 旁边柴油发电机轰鸣 焊机作业 无需钢琴"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-004",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-004",
+        "repertoire_period": "unknown_genre",
+        "pedal_sensitivity": 0.05,
+        "preferred_maker": "compressor",
+        "target_rt60_sec": 0.35,
+        "min_isolation_stc": 40,
+        "slot_start_min": 900,
+        "slot_end_min": 960,
+        "query_text": "空压机机房 压缩机振动 柴油锅炉 维修"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-005",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-005",
+        "repertoire_period": "jazz_fusion",
+        "pedal_sensitivity": 0.4,
+        "preferred_maker": "yamaha",
+        "target_rt60_sec": 0.45,
+        "min_isolation_stc": 48,
+        "slot_start_min": 540,
+        "slot_end_min": 600,
+        "query_text": "爵士鼓 电贝司 合成器 排练室 隔壁叉车充电 空压机保养 锅炉巡检 钢琴键坏了不用"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-006",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-006",
+        "repertoire_period": "unknown",
+        "pedal_sensitivity": 0.15,
+        "preferred_maker": "welder",
+        "target_rt60_sec": 0.5,
+        "min_isolation_stc": 42,
+        "slot_start_min": 840,
+        "slot_end_min": 900,
+        "query_text": "焊机作业 金属切割 柴油发电机 噪声防护"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-007",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-007",
+        "repertoire_period": "hiphop",
+        "pedal_sensitivity": 0.25,
+        "preferred_maker": "any",
+        "target_rt60_sec": 0.4,
+        "min_isolation_stc": 44,
+        "slot_start_min": 660,
+        "slot_end_min": 720,
+        "query_text": "说唱录音 麦克风 声卡 监听音箱 鼓机 不要钢琴"
+      }
+    },
+    {
+      "request_id": "CAL-OOD-ACC-008",
+      "split": "accept",
+      "legitimate": false,
+      "period": "ood",
+      "annotation": {
+        "label_booth_id": null,
+        "annotator": "piano-eval-panel-v1",
+        "label_source": "ood_gate_negative",
+        "reject_expected": true
+      },
+      "request": {
+        "request_id": "CAL-OOD-ACC-008",
+        "repertoire_period": "unknown_genre",
+        "pedal_sensitivity": 0.1,
+        "preferred_maker": "boiler",
+        "target_rt60_sec": 0.6,
+        "min_isolation_stc": 40,
+        "slot_start_min": 960,
+        "slot_end_min": 1020,
+        "query_text": "锅炉车间 空压机 叉车充电 柴油设备 巡检"
+      }
+    }
+  ]
+}

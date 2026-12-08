@@ -6,7 +6,11 @@ import math
 from decimal import Decimal, getcontext
 from typing import Dict, Mapping, Sequence, Tuple
 
-from piano_booth_rank.pianist_ctx_prep.contracts import BoothCandidate, PianistContext
+from piano_booth_rank.pianist_ctx_prep.contracts import (
+    VALID_PERIODS,
+    BoothCandidate,
+    PianistContext,
+)
 from piano_booth_rank.voicing_welford_norm.contracts import VoicingNormReport
 
 from .contracts import (
@@ -28,11 +32,13 @@ class AcousticsRankerService:
         temperature: float = 1.15,
         ood_free_energy_threshold: float = -1.2,
         min_domain_coverage: float = 0.35,
+        temperature_by_period: Mapping[str, float] | None = None,
     ) -> None:
         self.weights = weights or AcousticsScoringWeights()
         self._config_hash = config_hash
         self._policy_version = policy_version
         self._temperature = max(0.05, float(temperature))
+        self._temperature_by_period = self._normalize_period_temperatures(temperature_by_period)
         self._free_energy_threshold = float(ood_free_energy_threshold)
         self._min_domain_coverage = float(min_domain_coverage)
         self._cache: Dict[str, AcousticsRankResult] = {}
@@ -45,6 +51,45 @@ class AcousticsRankerService:
             hits=0,
         )
         self.invalidation_count = 0
+
+    @staticmethod
+    def _normalize_period_temperatures(
+        raw: Mapping[str, float] | None,
+    ) -> Dict[str, float]:
+        """Normalize era-grouped temperature map; unknown periods are dropped."""
+        if not raw:
+            return {}
+        normalized: Dict[str, float] = {}
+        for key, value in raw.items():
+            period = str(key).strip().lower()
+            if period not in VALID_PERIODS:
+                continue
+            temp = max(0.05, float(value))
+            if math.isfinite(temp):
+                normalized[period] = round(temp, 4)
+        return normalized
+
+    def resolve_temperature(
+        self,
+        repertoire_period: str | None,
+        temperature_override: float | None = None,
+    ) -> float:
+        """Resolve the scoring temperature for a request era.
+
+        Explicit per-call override wins (offline fitting/replay); otherwise the
+        policy's era-grouped map is used, falling back to the global scalar.
+        """
+        if temperature_override is not None:
+            return max(0.05, float(temperature_override))
+        period = str(repertoire_period or "").strip().lower()
+        if period in self._temperature_by_period:
+            return self._temperature_by_period[period]
+        return self._temperature
+
+    @property
+    def temperature_by_period(self) -> Mapping[str, float]:
+        return dict(self._temperature_by_period)
+
 
     @property
     def config_hash(self) -> str:
@@ -68,6 +113,10 @@ class AcousticsRankerService:
         if policy_payload:
             if "temperature" in policy_payload:
                 self._temperature = max(0.05, float(policy_payload["temperature"]))
+            # Absent key (e.g. rollback to a global-temperature version) resets the era map.
+            self._temperature_by_period = self._normalize_period_temperatures(
+                policy_payload.get("temperature_by_period")
+            )
             if "ood_free_energy_threshold" in policy_payload:
                 self._free_energy_threshold = float(policy_payload["ood_free_energy_threshold"])
             if "min_domain_coverage" in policy_payload:
@@ -194,7 +243,7 @@ class AcousticsRankerService:
         free_energy_threshold_override: float | None = None,
     ) -> AcousticsRankResult:
         """Compute raw acoustic logits, shifted Softmax probs, and OOD free-energy gate."""
-        temp = self._temperature if temperature_override is None else max(0.05, float(temperature_override))
+        temp = self.resolve_temperature(context.repertoire_period, temperature_override)
         energy_limit = (
             self._free_energy_threshold
             if free_energy_threshold_override is None

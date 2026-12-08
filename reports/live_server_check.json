@@ -1,0 +1,205 @@
+{
+  "port": 19616,
+  "checks": {
+    "healthz": {
+      "status": "ok",
+      "service": "piano_booth_rank",
+      "active_version": 2,
+      "config_hash": "8460629861491971a2c4019ef6ffd88b84e47d139be47ff9e41bcfd8c287d49a"
+    },
+    "active_version": 2,
+    "config_hash_matches_report": true,
+    "served_temperature_by_period": {
+      "baroque": 1.04,
+      "classical": 1.04,
+      "contemporary": 1.04,
+      "impressionist": 1.74,
+      "romantic": 1.74
+    },
+    "map_matches_published_policy": true,
+    "downstream_cache_hashes": {
+      "acoustics_ranker": true,
+      "tuner_window_rerank": true,
+      "booth_rank_ledger": true
+    },
+    "romantic_temperature_is_group_T": true,
+    "romantic_label_rank_matches_offline": true,
+    "baroque_temperature_is_group_T": true,
+    "impressionist_temperature_is_group_T": true,
+    "contemporary_temperature_is_group_T": true,
+    "ood_request_rejected": true,
+    "all_checks_passed": true
+  },
+  "live_rows": {
+    "CAL-ROMANTIC-ACCEPT-001": {
+      "policy_version": 2,
+      "temperature_used": 1.74,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": false,
+      "rejection_reason": null,
+      "top1": "BOOTH-A01",
+      "first_probs": [
+        {
+          "booth_id": "BOOTH-A01",
+          "raw_logit": 5.57180338,
+          "calibrated_prob": 0.5168548108
+        },
+        {
+          "booth_id": "BOOTH-D01",
+          "raw_logit": 4.54640284,
+          "calibrated_prob": 0.2867042932
+        },
+        {
+          "booth_id": "BOOTH-B01",
+          "raw_logit": 3.08210366,
+          "calibrated_prob": 0.1235814054
+        }
+      ]
+    },
+    "CAL-CLASSICAL-ACCEPT-001": {
+      "policy_version": 2,
+      "temperature_used": 1.04,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": false,
+      "rejection_reason": null,
+      "top1": "BOOTH-B01",
+      "first_probs": [
+        {
+          "booth_id": "BOOTH-B01",
+          "raw_logit": 4.91750366,
+          "calibrated_prob": 0.9430867654
+        },
+        {
+          "booth_id": "BOOTH-D01",
+          "raw_logit": 0.96100284,
+          "calibrated_prob": 0.021006472
+        },
+        {
+          "booth_id": "BOOTH-D02",
+          "raw_logit": 0.5307739,
+          "calibrated_prob": 0.0138897187
+        }
+      ]
+    },
+    "CAL-BAROQUE-ACCEPT-001": {
+      "policy_version": 2,
+      "temperature_used": 1.04,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": false,
+      "rejection_reason": null,
+      "top1": "BOOTH-B01",
+      "first_probs": [
+        {
+          "booth_id": "BOOTH-B01",
+          "raw_logit": 4.98995366,
+          "calibrated_prob": 0.9049517333
+        },
+        {
+          "booth_id": "BOOTH-C01",
+          "raw_logit": 2.15844444,
+          "calibrated_prob": 0.0594583814
+        },
+        {
+          "booth_id": "BOOTH-D01",
+          "raw_logit": 0.78322284,
+          "calibrated_prob": 0.0158464917
+        }
+      ]
+    },
+    "CAL-IMPRESSIONIST-ACCEPT-001": {
+      "policy_version": 2,
+      "temperature_used": 1.74,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": false,
+      "rejection_reason": null,
+      "top1": "BOOTH-D01",
+      "first_probs": [
+        {
+          "booth_id": "BOOTH-D01",
+          "raw_logit": 4.40178284,
+          "calibrated_prob": 0.3624831685
+        },
+        {
+          "booth_id": "BOOTH-D02",
+          "raw_logit": 3.9667239,
+          "calibrated_prob": 0.2822926126
+        },
+        {
+          "booth_id": "BOOTH-A01",
+          "raw_logit": 3.82396338,
+          "calibrated_prob": 0.2600562345
+        }
+      ]
+    },
+    "CAL-CONTEMPORARY-ACCEPT-001": {
+      "policy_version": 2,
+      "temperature_used": 1.04,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": false,
+      "rejection_reason": null,
+      "top1": "BOOTH-D01",
+      "first_probs": [
+        {
+          "booth_id": "BOOTH-D01",
+          "raw_logit": 3.96858284,
+          "calibrated_prob": 0.4373640122
+        },
+        {
+          "booth_id": "BOOTH-D02",
+          "raw_logit": 3.5419239,
+          "calibrated_prob": 0.290184476
+        },
+        {
+          "booth_id": "BOOTH-A01",
+          "raw_logit": 3.39636338,
+          "calibrated_prob": 0.2522838425
+        }
+      ]
+    },
+    "CAL-OOD-ACC-001": {
+      "policy_version": 2,
+      "temperature_used": 1.32,
+      "temperature_by_period": {
+        "baroque": 1.04,
+        "classical": 1.04,
+        "contemporary": 1.04,
+        "impressionist": 1.74,
+        "romantic": 1.74
+      },
+      "ood_rejected": true,
+      "rejection_reason": "OOD_LOW_DOMAIN_COVERAGE",
+      "top1": null,
+      "first_probs": []
+    }
+  }
+}

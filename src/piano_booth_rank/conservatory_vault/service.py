@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Any, Dict, Mapping
 
+from piano_booth_rank.pianist_ctx_prep.contracts import VALID_PERIODS
 from piano_booth_rank.piano_wal_db import (
     PianoWalDatabase,
     compute_config_hash,
@@ -282,6 +284,9 @@ class ConservatoryVaultService:
         temperature = float(raw.get("temperature", 1.15))
         if temperature <= 0.0:
             raise PolicyValidationError("INVALID_TEMPERATURE", "temperature must be > 0")
+        period_temperatures = ConservatoryVaultService._validate_period_temperatures(
+            raw.get("temperature_by_period")
+        )
         ood_threshold = float(raw.get("ood_free_energy_threshold", -1.2))
         min_cov = float(raw.get("min_domain_coverage", 0.35))
         if not (0.0 <= min_cov <= 1.0):
@@ -328,7 +333,7 @@ class ConservatoryVaultService:
                 }
             )
 
-        return {
+        payload = {
             "policy_name": policy_name,
             "temperature": temperature,
             "ood_free_energy_threshold": ood_threshold,
@@ -339,6 +344,47 @@ class ConservatoryVaultService:
             "maker_target_ratios": ratios,
             "maintenance_windows": clean_windows,
         }
+        if period_temperatures is not None:
+            payload["temperature_by_period"] = period_temperatures
+        return payload
+
+    @staticmethod
+    def _validate_period_temperatures(raw: Any) -> dict[str, float] | None:
+        """Validate the optional era-grouped temperature map.
+
+        ``None``/absent means the policy uses the single global ``temperature``.
+        Every key must be a known repertoire period and every value a finite T in
+        the same safe range enforced by the ranker (>= 0.05).
+        """
+        if raw is None:
+            return None
+        if not isinstance(raw, Mapping) or not raw:
+            raise PolicyValidationError(
+                "INVALID_TEMPERATURE_BY_PERIOD",
+                "temperature_by_period must be a non-empty object keyed by repertoire period",
+            )
+        cleaned: dict[str, float] = {}
+        for raw_period, raw_temp in raw.items():
+            period = str(raw_period).strip().lower()
+            if period not in VALID_PERIODS:
+                raise PolicyValidationError(
+                    "INVALID_TEMPERATURE_BY_PERIOD",
+                    f"Unknown repertoire period '{raw_period}'. Valid: {sorted(VALID_PERIODS)}",
+                )
+            try:
+                temp = float(raw_temp)
+            except (TypeError, ValueError) as exc:
+                raise PolicyValidationError(
+                    "INVALID_TEMPERATURE_BY_PERIOD",
+                    f"Temperature for period '{period}' must be numeric, got {raw_temp!r}",
+                ) from exc
+            if not math.isfinite(temp) or temp <= 0.05 or temp > 10.0:
+                raise PolicyValidationError(
+                    "INVALID_TEMPERATURE_BY_PERIOD",
+                    f"Temperature for period '{period}' must be finite in (0.05, 10.0], got {temp}",
+                )
+            cleaned[period] = round(temp, 4)
+        return cleaned
 
     @staticmethod
     def _row_to_snapshot(row: Any) -> PolicySnapshot:

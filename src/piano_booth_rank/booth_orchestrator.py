@@ -125,6 +125,10 @@ class BoothOrchestrator:
                 "request_id": context.request_id,
                 "config_hash": active.config_hash,
                 "policy_version": active.version,
+                "temperature": rank_result.temperature,
+                "temperature_by_period": dict(
+                    self.acoustics_ranker.temperature_by_period
+                ),
                 "ood_rejected": True,
                 "rejection_reason": rank_result.rejection_reason,
                 "free_energy": None if rank_result.free_energy == float("inf") else rank_result.free_energy,
@@ -167,6 +171,8 @@ class BoothOrchestrator:
             "request_id": context.request_id,
             "config_hash": active.config_hash,
             "policy_version": active.version,
+            "temperature": rank_result.temperature,
+            "temperature_by_period": dict(self.acoustics_ranker.temperature_by_period),
             "ood_rejected": False,
             "rejection_reason": None,
             "log_sum_exp": rank_result.log_sum_exp,
